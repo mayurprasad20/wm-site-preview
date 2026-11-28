@@ -178,3 +178,35 @@
     .observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:['style']});
   fixGrids();
 })();
+
+/* center horizontally pannable diagrams on phones so nodes are visible at first paint;
+   graphs mount after React renders, so observe until each one actually centers */
+(function(){
+  function centerPans(){
+    if (!matchMedia('(max-width:900px)').matches) return false;
+    var graphs = document.querySelectorAll('[data-wm-graph]');
+    if (!graphs.length) return false;
+    var pending = false;
+    graphs.forEach(function(el){
+      if (el.dataset.wmPanned) return;
+      if (el.scrollWidth > el.clientWidth + 4) {
+        el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
+        if (el.scrollLeft > 0) el.dataset.wmPanned = '1'; else pending = true;
+      } else if (!el.dataset.wmPanned && el.scrollWidth > 0) {
+        el.dataset.wmPanned = '1';
+      } else { pending = true; }
+    });
+    return !pending;
+  }
+  var obs = new MutationObserver(function(){ if (centerPans()) obs.disconnect(); });
+  function arm(){
+    if (!centerPans()) obs.observe(document.documentElement, {childList:true, subtree:true});
+  }
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', arm); else arm();
+  addEventListener('load', function(){ centerPans(); });
+  /* if the user pans manually, stop re-centering that graph */
+  document.addEventListener('scroll', function(e){
+    var t = e.target;
+    if (t && t.matches && t.matches('[data-wm-graph]') && !t.dataset.wmPanned) t.dataset.wmPanned = '1';
+  }, true);
+})();
