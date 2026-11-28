@@ -1,0 +1,208 @@
+/* perceptionHQ-free: Watermelon site layer (SOW)
+   Adds: design tokens, responsive behaviour, collapsible act nav + progress,
+   mobile navigation, social links, focus states. Desktop look is unchanged:
+   every rule here is either inactive at desktop widths or only adds states. */
+
+:root{
+  /* Centralised colour system (SOW 2.4) */
+  --wm-accent:#2E8177;        /* primary brand teal */
+  --wm-accent-2:#41B7AC;      /* secondary teal */
+  --wm-ink:#3F3D56;           /* headings / body on light */
+  --wm-ink-soft:#4A4860;      /* secondary text */
+  --wm-magenta:#D4176E;       /* accent */
+  --wm-amber:#F4AD11;         /* accent */
+  --wm-gold:#C98A0E;          /* accent */
+  --wm-teal:#2E948A;          /* accent */
+  --wm-mint:#5FD3C8;          /* on dark */
+  --wm-gray:#716F83;          /* captions (AA on white) */
+  --wm-bg:#FFFFFF;
+  --wm-bg-soft:#F4F4F4;
+  --wm-bg-pill:#F1F3F4;
+  --wm-border:rgba(63,61,86,.14);
+  --wm-success:#2E8177; --wm-warning:#C98A0E; --wm-error:#D4176E;
+  /* Typography scale (SOW 2.2/2.3): fonts are loaded per page; scale lives
+     on the components. Reference:
+     display/h1 clamp(44px,5.2vw,72px) Bricolage Grotesque 800
+     h2 clamp(30px,3.4vw,52px) Bricolage Grotesque 800
+     h3/lede 600 30px/1.25 Bricolage Grotesque
+     body 400 15-16px/1.6 Raleway
+     label/eyebrow 600 11-12px IBM Plex Mono, letter-spacing .18em */
+  --wm-font-body:Raleway,system-ui,sans-serif;
+  --wm-font-display:'Bricolage Grotesque',Rajdhani,Raleway,system-ui,sans-serif;
+  --wm-font-mono:'IBM Plex Mono',monospace;
+  --wm-nav-h:64px;
+}
+
+/* ---- accessibility (SOW 2.1): keyboard focus, reduced motion, skip link */
+:focus-visible{outline:2px solid var(--wm-accent);outline-offset:2px;border-radius:6px}
+.wm-skip{position:fixed;left:16px;top:-60px;z-index:999;background:var(--wm-ink);color:#fff;
+  font:600 14px var(--wm-font-body);padding:10px 18px;border-radius:999px;text-decoration:none;
+  transition:top .25s}
+.wm-skip:focus-visible{top:12px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important}
+  html{scroll-behavior:auto}
+}
+
+/* ---- scroll progress (SOW 2.5: horizontal progress indicator) */
+.wm-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;
+  background:linear-gradient(90deg,var(--wm-accent),var(--wm-accent-2));
+  transform-origin:0 50%;transform:scaleX(0)}
+
+/* ---- act rail: collapsible (SOW 2.5) */
+[data-act-rail]{
+  left:0 !important;
+  transform:translateY(-50%) translateX(calc(-100% - 4px)) !important;
+  transition:transform .38s cubic-bezier(.32,.72,.24,1),opacity .4s !important;
+  border-radius:0 14px 14px 0 !important;
+}
+[data-act-rail].wm-rail-open{transform:translateY(-50%) translateX(10px) !important}
+.wm-rail-tab{
+  position:absolute;left:100%;top:50%;transform:translateY(-50%);
+  writing-mode:vertical-rl;text-orientation:mixed;
+  background:#fff;border:1px solid var(--wm-border);border-left:none;
+  border-radius:0 10px 10px 0;padding:12px 7px;cursor:pointer;
+  font:600 10px var(--wm-font-mono);letter-spacing:.18em;color:var(--wm-gray);
+}
+.wm-rail-tab:hover{color:var(--wm-accent)}
+@media (max-width:1100px){
+  [data-act-rail]{display:none !important}   /* mobile-specific treatment: progress bar only */
+}
+
+/* ---- header social icons (SOW 3.2) */
+.wm-social{display:inline-flex;align-items:center;gap:6px;margin-left:2px}
+.wm-social a{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;
+  border-radius:50%;color:var(--wm-ink-soft);transition:background .2s,color .2s,transform .2s;text-decoration:none}
+.wm-social a:hover{background:rgba(46,129,119,.1);color:var(--wm-accent);transform:translateY(-1px)}
+.wm-social svg{width:17px;height:17px;fill:currentColor}
+.wm-social-footer{display:flex;gap:10px;margin-top:18px}
+.wm-social-footer a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
+  border-radius:50%;border:1px solid var(--wm-border);color:var(--wm-ink-soft);
+  transition:background .2s,color .2s,transform .2s;text-decoration:none}
+.wm-social-footer a:hover{background:var(--wm-accent);border-color:var(--wm-accent);color:#fff;transform:translateY(-2px)}
+.wm-social-footer svg{width:16px;height:16px;fill:currentColor}
+
+/* ---- mobile navigation (SOW 2.5/2.6) */
+.wm-burger{display:none;width:42px;height:42px;border:1px solid var(--wm-border);border-radius:12px;
+  background:#fff;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+.wm-burger span{display:block;width:18px;height:2px;background:var(--wm-ink);border-radius:2px;transition:transform .3s,opacity .2s}
+.wm-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.wm-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.wm-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.wm-mnav{display:none}
+@media (max-width:1100px){
+  [data-desk-nav]{display:none !important}
+  .wm-burger{display:inline-flex;order:6}
+  .wm-mnav{display:block;position:fixed;top:var(--wm-nav-h);left:12px;right:12px;z-index:55;
+    background:#fff;border:1px solid var(--wm-border);border-radius:18px;
+    box-shadow:0 24px 60px -20px rgba(63,61,86,.35);padding:10px;
+    max-height:calc(100dvh - var(--wm-nav-h) - 24px);overflow-y:auto;
+    opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s}
+  .wm-mnav.wm-mnav-open{opacity:1;transform:none;pointer-events:auto}
+  .wm-mnav a{display:block;padding:12px 14px;border-radius:12px;text-decoration:none;
+    font:500 15px var(--wm-font-body);color:var(--wm-ink)}
+  .wm-mnav a:hover{background:var(--wm-bg-pill)}
+  .wm-mnav .wm-mnav-label{font:600 10px var(--wm-font-mono);letter-spacing:.18em;color:var(--wm-gray);
+    padding:12px 14px 6px}
+  .wm-mnav .wm-mnav-sub a{padding-left:26px;font-size:14px;color:var(--wm-ink-soft)}
+}
+
+/* ---- responsive layout fixes (SOW 2.6). Inline styles stay the desktop
+   source of truth; media queries collapse multi-column grids and fixed
+   canvases at tablet/mobile widths. Selectors match the RENDERED style
+   serialization (spaces after colons/commas, 0px inside minmax). */
+
+/* tablet: 3/4/5-up content grids -> two-up */
+@media (max-width:1100px){
+  [style*="grid-template-columns: repeat(3, 1fr)"],
+  [style*="grid-template-columns: repeat(4, 1fr)"],
+  [style*="grid-template-columns: repeat(5, 1fr)"],
+  [style*="grid-template-columns: repeat(6, 1fr)"]{grid-template-columns:repeat(3,1fr) !important}
+  [style*="grid-template-columns: 1fr 1fr 1fr"],
+  [style*="grid-template-columns: minmax(0px, 1fr) repeat(2, minmax(0px, 1.4fr))"],
+  [style*="grid-template-columns: minmax(0px, 1fr) repeat(3, minmax(0px, 1.4fr))"],
+  [style*="grid-template-columns: minmax(150px, 1.3fr) repeat(5, minmax(120px, 1fr)) 96px"]{
+    grid-template-columns:1fr 1fr !important}
+
+  /* each top-level section clips horizontal bleed (same role the 1440px
+     page wrapper plays on desktop: the design bleeds decor offscreen) */
+  [data-wm-screen]>div,[data-wm-screen]>section{overflow-x:clip !important}
+  html,body{overflow-x:clip}
+}
+
+@media (max-width:768px){
+  /* every multi-column content grid stacks on mobile */
+  [style*="grid-template-columns: repeat(3, 1fr)"],
+  [style*="grid-template-columns: repeat(4, 1fr)"],
+  [style*="grid-template-columns: repeat(5, 1fr)"],
+  [style*="grid-template-columns: repeat(6, 1fr)"]{grid-template-columns:repeat(3,1fr) !important}
+  [style*="grid-template-columns: 1fr 1fr 1fr"],
+  [style*="grid-template-columns: 1fr 1fr"],
+  [style*="grid-template-columns: 1.1fr 0.9fr"],
+  [style*="grid-template-columns: 1.15fr 1fr"],
+  [style*="grid-template-columns: 1.05fr 0.95fr"],
+  [style*="grid-template-columns: 240px 1fr"],
+  [style*="grid-template-columns: 220px 1fr"],
+  [style*="grid-template-columns: 180px 1fr"],
+  [style*="grid-template-columns: 260px minmax(0px, 1fr)"],
+  [style*="grid-template-columns: 200px 1fr 1fr"],
+  [style*="grid-template-columns: 56px 300px 1fr"],
+  [style*="grid-template-columns: 64px minmax(0px, 1.25fr) minmax(0px, 1fr)"],
+  [style*="grid-template-columns: 72px minmax(0px, 1fr) minmax(0px, 0.8fr)"],
+  [style*="grid-template-columns: minmax(0px, 1fr) minmax(0px, 2fr)"],
+  [style*="grid-template-columns: minmax(0px, 1fr) minmax(0px, 2.2fr) 120px"],
+  [style*="grid-template-columns: minmax(0px, 1fr) minmax(0px, 1.4fr) minmax(0px, 1.4fr)"],
+  [style*="grid-template-columns: minmax(0px, 1fr) repeat(2, minmax(0px, 1.4fr))"],
+  [style*="grid-template-columns: minmax(0px, 1fr) repeat(3, minmax(0px, 1.4fr))"],
+  [style*="grid-template-columns: minmax(150px, 1.3fr) repeat(5, minmax(120px, 1fr)) 96px"],
+  [style*="grid-template-columns: minmax(0px, 1fr) 120px minmax(0px, 1fr)"]{
+    grid-template-columns:1fr !important}
+
+  /* hard overflow guard + hide offscreen decorative blobs */
+  html,body{overflow-x:clip}
+  [data-wm-screen] [style*="position: absolute"][style*="border-radius: 50%"][style*="right: -"],
+  [data-wm-screen] [style*="position: absolute"][style*="border-radius: 50%"][style*="left: -"],
+  [data-wm-screen] [style*="position: absolute"][style*="border-radius: 50%"][style*="top: -"]{
+    display:none !important}
+
+  /* mobile type scale (follows the pack's Mobile design) */
+  [style*="clamp(48px, 6.4vw, 96px)"]{font-size:40px !important;line-height:1.08 !important}
+  [style*="clamp(30px, 3.4vw, 48px)"],[style*="clamp(30px, 3.4vw, 52px)"]{
+    font-size:27px !important;line-height:1.1 !important}
+  [style*="clamp(20px, 2vw, 28px)"]{font-size:19px !important}
+
+
+  /* split rows (two big side-by-side blocks) stack */
+  [data-wm-screen] [style*="display: flex"][style*="gap: 56px"],
+  [data-wm-screen] [style*="display: flex"][style*="gap: 48px"],
+  [data-wm-screen] [style*="display: flex"][style*="gap: 40px"],
+  [data-wm-screen] [style*="display: flex"][style*="gap: 64px"],
+  [data-wm-screen] [style*="display: flex"][style*="gap: 80px"]{
+    flex-direction:column !important}
+
+  /* CTA rows wrap; pills center */
+  [data-wm-screen] [style*="display: flex"][style*="gap: 14px"],
+  [data-wm-screen] [style*="display: flex"][style*="gap: 12px"]{flex-wrap:wrap !important}
+
+  /* media never overflows */
+  [data-wm-screen] img,[data-wm-screen] video,[data-wm-screen] iframe,[data-wm-screen] svg{
+    max-width:100% !important}
+  [data-wm-screen] iframe{aspect-ratio:16/9;height:auto !important;min-height:200px}
+
+  /* grid/flex children may shrink */
+  [data-wm-screen] [style*="display: grid"]>*, [data-wm-screen] [style*="display: flex"]>*{min-width:0}
+  [data-wm-screen] h1,[data-wm-screen] h2,[data-wm-screen] h3,[data-wm-screen] p{overflow-wrap:break-word}
+
+  /* fixed widths/heights release */
+  [style*="width: 1940px"],[style*="width: 700px"],[style*="width: 620px"],[style*="width: 560px"]{
+    width:100% !important;max-width:none !important}
+  [style*="width: 360px"]{width:100% !important}
+  [style*="min-width: 820px"],[style*="min-width: 960px"]{min-width:0 !important}
+  [style*="height: 1060px"],[style*="height: 1000px"],[style*="height: 976px"],
+  [style*="height: 860px"],[style*="height: 640px"],[style*="height: 620px"],
+  [style*="height: 410px"]{height:auto !important;min-height:0 !important}
+
+  /* wide diagrams (knowledge graph, architecture) scroll instead of clipping */
+  [data-wm-screen] [style*="overflow: hidden"][style*="position: relative"]{overflow-x:auto !important}
+}
