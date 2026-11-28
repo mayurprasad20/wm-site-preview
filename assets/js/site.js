@@ -94,12 +94,14 @@
       }
       document.body.appendChild(panel);
 
-      /* ---- social icons: header + footer (SOW 3.2). YouTube URL pending client. */
+      /* ---- social icons: header + footer (SOW 3.2). */
       var LI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>';
-      var linkedin = 'https://www.linkedin.com/company/watermelon-software-inc';
+      var YT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>';
+      var socialLinks = '<a href="https://www.linkedin.com/company/watermelon-software-inc" target="_blank" rel="noopener" aria-label="Watermelon Software on LinkedIn">' + LI + '</a>' +
+        '<a href="https://www.youtube.com/@WatermelonSoftware" target="_blank" rel="noopener" aria-label="Watermelon Software on YouTube">' + YT + '</a>';
       var hs = document.createElement('span');
       hs.className = 'wm-social';
-      hs.innerHTML = '<a href="' + linkedin + '" target="_blank" rel="noopener" aria-label="Watermelon Software on LinkedIn">' + LI + '</a>';
+      hs.innerHTML = socialLinks;
       var reachOut = null;
       nav.querySelectorAll('a').forEach(function (a) { if (/reach out/i.test(a.textContent)) reachOut = a; });
       if (reachOut) reachOut.parentNode.insertBefore(hs, reachOut);
@@ -107,7 +109,7 @@
       if (footer) {
         var fs = document.createElement('div');
         fs.className = 'wm-social-footer';
-        fs.innerHTML = '<a href="' + linkedin + '" target="_blank" rel="noopener" aria-label="Watermelon Software on LinkedIn">' + LI + '</a>';
+        fs.innerHTML = socialLinks;
         var logoImg = footer.querySelector('img');
         if (logoImg) { var box = logoImg.closest('div'); box.parentNode.insertBefore(fs, box.nextSibling); }
         else footer.insertBefore(fs, footer.firstChild);
