@@ -1,6 +1,7 @@
 
 *{box-sizing:border-box}
 body{margin:0;background:#FFFFFF;font-family:Raleway,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}
 a{color:#2E8177;text-decoration:none}a:hover{color:#64C5BA}
 @keyframes wmdash{to{stroke-dashoffset:-24}}
 @keyframes wmdraw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
